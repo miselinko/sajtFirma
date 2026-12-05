@@ -11,3 +11,6 @@ coverage/
 .DS_Store
 .idea/
 .vscode/
+
+# Personal documents (CVs) - never commit
+*.pdf

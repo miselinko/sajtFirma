@@ -1,14 +1,44 @@
 import { expect, test } from 'vitest'
-import { buildBrief, capabilities, engagements, interests } from './content'
+import { MAX_MAILTO_LENGTH, buildBrief, buildMailto, engagements, industries, interests, mailtoForBrief, services, trackRecord } from './content'
 
-test('capability IDs are unique and descriptions are present', () => {
-  expect(new Set(capabilities.map(item => item.number)).size).toBe(capabilities.length)
-  expect(capabilities.every(item => item.deliverables.length > 0)).toBe(true)
+test('services have unique numbers, items and evidence', () => {
+  expect(new Set(services.map(item => item.number)).size).toBe(services.length)
+  for (const service of services) {
+    expect(service.items.length).toBeGreaterThan(0)
+    expect(service.evidence.trim()).not.toBe('')
+  }
 })
-test('engagements and areas cover the site content', () => {
-  expect(engagements).toHaveLength(3)
-  expect(capabilities.every(item => interests.some(interest => interest === item.title))).toBe(true)
+
+test('every service can be picked in the contact form', () => {
+  for (const service of services) expect(interests).toContain(service.title)
 })
+
+test('content lists are filled', () => {
+  expect(engagements.length).toBeGreaterThanOrEqual(3)
+  expect(industries.length).toBeGreaterThan(0)
+  expect(trackRecord.every(item => item.tags.length > 0)).toBe(true)
+})
+
 test('brief preserves details, trims fields and does not claim to send', () => {
   expect(buildBrief(' Ana ', ' ACME ', 'Other / not sure', ' A project\nwith details ')).toBe('Project inquiry\n\nName: Ana\nCompany: ACME\nArea: Other / not sure\n\nProject details:\nA project\nwith details')
+})
+
+test('mailto link encodes subject and body', () => {
+  const href = buildMailto('contact@example.com', 'Inquiry: A&B', 'Line 1\nLine 2 ?')
+  expect(href).toBe('mailto:contact@example.com?subject=Inquiry%3A%20A%26B&body=Line%201%0ALine%202%20%3F')
+})
+
+test('short briefs go into the email in full', () => {
+  const result = mailtoForBrief('contact@example.com', 'Inquiry', buildBrief('Ana', 'ACME', 'Other / not sure', 'Short text'))
+  expect(result.truncated).toBe(false)
+  expect(decodeURIComponent(result.href)).toContain('Short text')
+})
+
+test('long briefs keep the contact lines and stay under the mailto limit', () => {
+  const details = 'čćšđž '.repeat(250)
+  const result = mailtoForBrief('contact@example.com', 'Inquiry', buildBrief('Ana', 'ACME', 'Other / not sure', details))
+  expect(result.truncated).toBe(true)
+  expect(result.href.length).toBeLessThanOrEqual(MAX_MAILTO_LENGTH)
+  expect(decodeURIComponent(result.href)).toContain('Company: ACME')
+  expect(decodeURIComponent(result.href)).toContain('paste it here')
 })
