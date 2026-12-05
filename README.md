@@ -1,6 +1,6 @@
 # AVELCORIS
 
-Starter repository for the independent software engineering team website. AVELCORIS is a working brand.
+Starter repository for an independent software engineering team website. AVELCORIS is a working brand.
 
 ## Development
 
@@ -16,8 +16,8 @@ Run `npm test`, `npm run lint`, and `npm run build` before opening a pull reques
 
 ## Deployment
 
-Vercel: set Root Directory to `frontend`, framework to Vite, install to `npm ci`, build to `npm run build`, output to `dist`. Do not publish the draft before approval. Commercial hosting requires a suitable plan.
+Vercel: set Root Directory to `frontend`, framework to Vite, install to `npm ci`, build to `npm run build`, output to `dist`. Automatic Git deployments are disabled until approval. Commercial hosting requires a suitable plan. Remove the noindex directive before public launch.
 
 ## Scope
 
-Frontend only for now. Keep the brand in `src/brand.ts`. No real contact address, client claims, team biographies or secrets until approved. Add a backend only when needed.
+Frontend only for now. Brand strings live in `src/brand.ts` and the HTML title. No real contact address, client claims, team biographies or secrets until approved. Add a backend only when needed.
