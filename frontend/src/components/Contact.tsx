@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { brand } from '../brand'
-import { buildBrief, buildMailto, interests } from '../content'
+import { buildBrief, interests, mailtoForBrief } from '../content'
 import { team } from '../team'
 import { Arrow } from './icons'
 
@@ -10,14 +10,19 @@ export function Contact() {
   const [copyStatus, setCopyStatus] = useState('')
   const contacts = team.filter(member => member.contact)
 
-  function send(event: FormEvent<HTMLFormElement>) {
+  async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const company = String(data.get('company') || '')
     const text = buildBrief(String(data.get('name') || ''), company, String(data.get('interest') || ''), String(data.get('details') || ''))
+    const { href, truncated } = mailtoForBrief(brand.email, 'Project inquiry: ' + company.trim(), text)
     setBrief(text)
     setCopyStatus('')
-    window.location.href = buildMailto(brand.email, 'Project inquiry: ' + company.trim(), text)
+    if (truncated) {
+      try { await navigator.clipboard.writeText(text); setCopyStatus('Your description is long, so it was copied to the clipboard. Paste it into the email.') }
+      catch { setCopyStatus('Your description is too long for an email link. Copy it from the field above into the email.') }
+    }
+    window.location.href = href
   }
 
   async function copy() {

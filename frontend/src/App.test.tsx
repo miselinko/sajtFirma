@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 import { App } from './App'
 import { brand } from './brand'
 import { navigation } from './components/Header'
+import { teamIntro } from './components/Hero'
 import { team } from './team'
 
 const html = renderToString(<App />)
@@ -25,4 +26,9 @@ test('external links open safely', () => {
 
 test('no leftover preview wording', () => {
   expect(html).not.toMatch(/preview site|not connected/i)
+})
+
+test('hero team count matches the team list', () => {
+  expect(teamIntro).toBe('Six engineers and a client lead from Belgrade.')
+  expect(html).toContain(teamIntro)
 })

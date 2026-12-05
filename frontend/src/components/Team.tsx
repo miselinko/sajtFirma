@@ -17,7 +17,7 @@ export function Team() {
               <h3>{member.name}</h3>
               <p className="member-role">{member.role}{member.contact && <span className="member-badge">First contact</span>}</p>
             </div>
-            <p className="member-summary">{member.summary ?? 'Profile details in preparation.'}</p>
+            <p className="member-summary">{member.summary ?? 'Profile in preparation.'}</p>
             <div className="member-meta">
               <ul className="tags">{member.focus.map(item => <li key={item}>{item}</li>)}</ul>
               <a className="text-link" href={member.linkedin} target="_blank" rel="noopener noreferrer">

@@ -144,3 +144,15 @@ export function buildBrief(name: string, company: string, interest: string, deta
 export function buildMailto(email: string, subject: string, body: string) {
   return 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
 }
+
+// Some email apps cut or ignore mailto links longer than ~2000 characters.
+export const MAX_MAILTO_LENGTH = 1800
+const PASTE_HINT = '(The full description was copied to the clipboard on the website. Please paste it here.)'
+
+/** Full brief in the email when it fits; otherwise the contact lines plus a request to paste the copied text. */
+export function mailtoForBrief(email: string, subject: string, brief: string) {
+  const full = buildMailto(email, subject, brief)
+  if (full.length <= MAX_MAILTO_LENGTH) return { href: full, truncated: false }
+  const header = brief.slice(0, brief.indexOf('Project details:') + 'Project details:'.length)
+  return { href: buildMailto(email, subject, header + '\n' + PASTE_HINT), truncated: true }
+}
