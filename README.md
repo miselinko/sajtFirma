@@ -20,7 +20,7 @@ One-page English site: services, track record, team, how we work and contact. Th
 
 Content rules: every claim must be traceable to a team member's CV or confirmed by the team. Work from previous employers is labelled as such and client names are withheld. Team profiles are published only with each member's approval; a member without a confirmed summary is shown as "profile in preparation". CVs never go into the repository (`*.pdf` is ignored).
 
-Where things live: brand name, tagline, location and email in `src/brand.ts`; team in `src/team.ts`; copy in `src/content.ts`; sections in `src/components/`; visual system in `src/index.css`; HTML title and meta tags in `index.html` (brand placeholders such as `%BRAND_NAME%` are filled from `brand.ts` at build time); favicon in `public/favicon.svg`.
+Where things live: brand name, tagline, location and email in `src/brand.ts`; team in `src/team.ts`; copy in `src/content.ts`; sections in `src/components/`; visual system in `src/index.css` (colours, fonts and spacing are CSS variables at the top); logo in `src/components/Logo.tsx`; HTML title and meta tags in `index.html` (brand placeholders such as `%BRAND_NAME%` are filled from `brand.ts` at build time); favicon in `public/favicon.svg`.
 
 ## Deployment
 

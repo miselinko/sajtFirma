@@ -2,6 +2,8 @@
 export const brand = {
   name: 'AVELCORIS',
   tagline: 'Software & Engineering',
+  descriptor: 'Engineering group',
+  city: 'Belgrade',
   location: 'Belgrade, Serbia',
   email: 'contact@avelcoris.com',
 } as const

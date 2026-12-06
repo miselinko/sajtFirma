@@ -1,9 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { renderToString } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { App } from './App'
 import { brand } from './brand'
 import { navigation } from './components/Header'
-import { teamIntro } from './components/Hero'
+import { heroIntro } from './components/Hero'
 import { team } from './team'
 
 const html = renderToString(<App />)
@@ -29,6 +30,19 @@ test('no leftover preview wording', () => {
 })
 
 test('hero team count matches the team list', () => {
-  expect(teamIntro).toBe('Six engineers and a client lead from Belgrade.')
-  expect(html).toContain(teamIntro)
+  expect(heroIntro).toBe('An independent group of six engineers from Belgrade, Serbia.')
+  expect(html).toContain(heroIntro)
+})
+
+test('the hero animation can be paused and decorative drawings are hidden from screen readers', () => {
+  expect(html).toContain('aria-label="Pause animations"')
+  expect(html).toMatch(/<svg[^>]*class="glyph glyph-lane"[^>]*aria-hidden="true"|<svg[^>]*aria-hidden="true"[^>]*class="glyph glyph-lane"/)
+})
+
+test('scroll reveal only hides content once JavaScript has opted in, and never in print', () => {
+  const css = readFileSync(new URL('./index.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const hidingRules = css.match(/[^{}]*\[data-reveal\][^{}]*\{[^}]*opacity:\s*0[;\s}]/g) ?? []
+  expect(hidingRules.length).toBeGreaterThan(0)
+  for (const rule of hidingRules) for (const selector of rule.slice(0, rule.indexOf('{')).split(',')) expect(selector).toContain('.js-reveal')
+  expect(css).toMatch(/@media print[^{]*\{[^@]*\[data-reveal\][^}]*opacity:\s*1/)
 })

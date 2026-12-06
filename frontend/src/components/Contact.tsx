@@ -31,23 +31,27 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="contact">
-      <div className="shell section contact-layout">
-        <div>
-          <div className="section-kicker"><span>05</span> / CONTACT</div>
-          <h2>Tell us what<br />you're building.</h2>
-          <p>Where you need support, what is already in place and what a good outcome looks like.</p>
-          <div className="contact-card">
-            <a className="contact-email" href={'mailto:' + brand.email}>{brand.email} <Arrow diagonal /></a>
-            {contacts.map(member => (
-              <p key={member.name}>
-                <strong>{member.name}</strong> · {member.role}<br />
-                <a className="text-link" href={member.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /><span className="sr-only"> profile of {member.name} (opens in a new tab)</span></a>
+    <section id="contact" className="section section-dark contact">
+      <div className="shell contact-layout">
+        <div className="contact-intro" data-reveal>
+          <p className="kicker">Contact</p>
+          <h2>Tell us what<br />you are building.</h2>
+          <p className="section-lead">Where you need support, what is already in place and what a good outcome looks like. A short description is enough to start.</p>
+          <a className="contact-email" href={'mailto:' + brand.email}>{brand.email} <Arrow diagonal /></a>
+          {contacts.map(member => (
+            <div key={member.name} className="contact-person">
+              <span className="member-initials" aria-hidden="true">{member.initials}</span>
+              <p>
+                <strong>{member.name}</strong>
+                <span>{member.role}</span>
+                <a className="text-link text-link-light" href={member.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn <Arrow diagonal /><span className="sr-only"> profile of {member.name} (opens in a new tab)</span>
+                </a>
               </p>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-        <form onSubmit={send} className="brief-form">
+        <form onSubmit={send} className="brief-form" data-reveal>
           <div className="form-row">
             <label>Your name<input name="name" autoComplete="name" required maxLength={120} /></label>
             <label>Company<input name="company" autoComplete="organization" required maxLength={120} /></label>
@@ -61,14 +65,14 @@ export function Contact() {
           <label>What are you working on?
             <textarea name="details" required rows={5} maxLength={1500} placeholder="Project, scope, timeline or technical challenge…" />
           </label>
-          <button className="button primary" type="submit">Write email <Arrow diagonal /></button>
+          <button className="button button-signal" type="submit">Write email <Arrow diagonal /></button>
           <p className="form-note">Opens a ready-made message in your email app. Nothing is stored or sent by this website.</p>
           {brief && (
             <div className="brief-result">
               <label>Email app didn't open? Send this to {brand.email}
                 <textarea value={brief} readOnly rows={7} />
               </label>
-              <button type="button" className="button secondary" onClick={copy}>Copy text</button>
+              <button type="button" className="button button-ghost" onClick={copy}>Copy text</button>
               <p role="status">{copyStatus}</p>
             </div>
           )}
