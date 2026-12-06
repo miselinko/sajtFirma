@@ -7,7 +7,7 @@ const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g,
 
 // Fills %BRAND_*% placeholders in index.html so the brand lives only in src/brand.ts.
 export function brandHtml(): Plugin {
-  const values: Record<string, string> = { BRAND_NAME: brand.name, BRAND_TAGLINE: brand.tagline, BRAND_LOCATION: brand.location, BRAND_EMAIL: brand.email }
+  const values: Record<string, string> = { BRAND_NAME: brand.name, BRAND_TAGLINE: brand.tagline, BRAND_LOCATION: brand.location, BRAND_EMAIL: brand.email, BRAND_URL: brand.url }
   return {
     name: 'brand-html',
     transformIndexHtml: html => html.replace(/%(BRAND_[A-Z]+)%/g, (match, key: string) => key in values ? escapeHtml(values[key]) : match),

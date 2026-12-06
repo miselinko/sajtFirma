@@ -6,4 +6,6 @@ export const brand = {
   city: 'Belgrade',
   location: 'Belgrade, Serbia',
   email: 'contact@avelcoris.com',
+  /** Public address of the site, used for link previews (og:image needs an absolute URL). */
+  url: 'https://avelcoris.vercel.app',
 } as const

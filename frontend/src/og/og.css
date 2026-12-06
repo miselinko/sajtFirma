@@ -1,0 +1,26 @@
+/* Link preview card: a still frame of the site at exactly 1200×630. */
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+.og {
+  position: relative; display: grid; grid-template-columns: 1fr 440px; gap: 32px; align-items: center;
+  width: 1200px; height: 630px; padding: 56px 64px; background: var(--paper);
+}
+.og::before {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 80px 80px; opacity: .45;
+}
+.og::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--signal); }
+.og > * { position: relative; }
+.og-copy { display: flex; flex-direction: column; height: 100%; }
+.og .logo .mark { width: 44px; height: 44px; }
+.og .logo-name { font-size: 25px; }
+.og .logo-descriptor { font-size: 12px; }
+.og .hero-title { margin-top: auto; font-size: 72px; }
+.og-meta { margin-top: 24px; font-family: var(--mono); font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+.og-services { display: flex; gap: 6px; margin-top: auto; }
+.og-services li { padding: 6px 9px; border: 1px solid var(--line-strong); background: var(--paper); font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.og .motion-toggle { display: none; }
+/* A still frame: no entrances, loops parked at their start, the phone chart drawn. */
+.og *, .og *::before, .og *::after { animation: none !important; }
+.og .app-chart { stroke-dashoffset: 0; }
+.og .mark-pulse { stroke-dashoffset: 0; }

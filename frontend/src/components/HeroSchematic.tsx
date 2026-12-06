@@ -36,7 +36,7 @@ export function HeroSchematic() {
 
   return (
     <figure className="schematic" data-paused={paused} data-inview>
-      <svg viewBox="0 0 600 560" role="img" aria-labelledby="schematic-title schematic-desc" className="schematic-svg">
+      <svg viewBox="28 24 544 532" role="img" aria-labelledby="schematic-title schematic-desc" className="schematic-svg">
         <title id="schematic-title">From sensor to screen</title>
         <desc id="schematic-desc">
           A technical schematic: a camera feeds an embedded control unit, which drives a CAN bus, sends events to a cloud API
@@ -79,7 +79,7 @@ export function HeroSchematic() {
         <path d="M52 72h8M52 72v8M188 72h-8M188 72v8M52 144h8M52 144v-8M188 144h-8M188 144v-8" className="fig-corner" />
 
         {/* ECU: chip with pins and a pulsing core */}
-        <text x="236" y="152" className="fig-label">ECU · C / C++ · RTOS</text>
+        <text x="236" y="152" className="fig-label">ECU · C/C++ · RTOS</text>
         <g className="fig-pins">
           {pinOffsets.map(o => (
             <path key={o} d={`M${236 + o} 176v-10M${236 + o} 328v10M236 ${176 + o}h-10M388 ${176 + o}h10`} />
