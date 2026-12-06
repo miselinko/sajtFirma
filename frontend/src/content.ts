@@ -1,3 +1,5 @@
+import { team } from './team'
+
 // Site copy. Every claim here must be traceable to a team member's verified experience.
 
 export const services = [
@@ -162,10 +164,12 @@ export const steps = [
 export const proofs = [
   { title: 'Series production', detail: 'ADAS functions shipping in production vehicles' },
   { title: 'Millions of vehicles', detail: 'Real-time C++ running across a vehicle fleet' },
-  { title: '20+ years', detail: 'Embedded hardware, firmware and measurement systems' },
+  { title: 'Nearly 20 years', detail: 'Embedded hardware, firmware and measurement systems' },
   { title: 'Production CV', detail: 'Detection and tracking pipeline running in production' },
   { title: 'PhD · IEEE', detail: 'Doctorate in signals and systems, IEEE Transactions paper' },
 ] as const
+
+const contactPerson = team.find(member => member.contact)?.name ?? 'Our client lead'
 
 export const faq = [
   {
@@ -186,7 +190,7 @@ export const faq = [
   },
   {
     question: 'Who will we talk to?',
-    answer: 'Nevena Zdravković handles the first contact and organisation. An engineer with the relevant background joins every technical conversation.',
+    answer: `${contactPerson} handles the first contact and organisation. An engineer with the relevant background joins every technical conversation.`,
   },
   {
     question: 'Can you sign an NDA and share engineer profiles?',

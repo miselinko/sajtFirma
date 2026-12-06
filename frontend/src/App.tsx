@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { brand } from './brand'
 import { Contact } from './components/Contact'
 import { Faq } from './components/Faq'
-import { Header } from './components/Header'
+import { Header, navigation } from './components/Header'
 import { Hero } from './components/Hero'
 import { Logo } from './components/Logo'
 import { Process } from './components/Process'
@@ -11,21 +11,23 @@ import { Starters } from './components/Starters'
 import { Team } from './components/Team'
 import { TrackRecord } from './components/TrackRecord'
 
-/** Fades sections in as they enter the viewport. Without JS or IntersectionObserver everything stays visible. */
+/**
+ * Fades sections in as they enter the viewport (.is-visible, once) and marks what is on screen now
+ * (.in-view) so off-screen drawings stop animating. index.html adds .js-reveal before first paint;
+ * without JS or IntersectionObserver everything stays visible.
+ */
 function useReveal() {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
-    const root = document.documentElement
-    root.classList.add('js-reveal')
+    document.documentElement.classList.add('js-reveal')
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.classList.add('is-visible')
-        observer.unobserve(entry.target)
+        entry.target.classList.toggle('in-view', entry.isIntersecting)
+        if (entry.isIntersecting) entry.target.classList.add('is-visible')
       }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
     document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element))
-    return () => { observer.disconnect(); root.classList.remove('js-reveal') }
+    return () => observer.disconnect()
   }, [])
 }
 
@@ -41,11 +43,7 @@ function Footer() {
           </p>
         </div>
         <nav aria-label="Footer">
-          <a href="#services">Services</a>
-          <a href="#start">Ways to start</a>
-          <a href="#track-record">Track record</a>
-          <a href="#team">Team</a>
-          <a href="#faq">FAQ</a>
+          {navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <div className="footer-contact">
           <a href={'mailto:' + brand.email}>{brand.email}</a>

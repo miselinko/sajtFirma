@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 
 // Signal path from sensor to screen: the range of systems the team has built.
-// Pure SVG + CSS animation. Motion stops for prefers-reduced-motion and can be paused.
+// Pure SVG + CSS animation. The button pauses every decorative loop on the page (html[data-motion]);
+// with prefers-reduced-motion the loops start paused and the visitor can choose to play them.
 
 const traces = [
   { id: 'cam-ecu', d: 'M204 108H262V176', dur: 2.6, delay: 0 },
@@ -27,7 +28,12 @@ const busHigh = squareWave(8, 7, 392, 418, 40)
 const busLow = squareWave(8, 7, 446, 424, 40)
 
 export function HeroSchematic() {
-  const [paused, setPaused] = useState(false)
+  const [paused, setPaused] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true)
+
+  useEffect(() => {
+    document.documentElement.dataset.motion = paused ? 'paused' : 'running'
+  }, [paused])
+
   return (
     <figure className="schematic" data-paused={paused}>
       <svg viewBox="0 0 600 560" role="img" aria-labelledby="schematic-title schematic-desc" className="schematic-svg">
@@ -122,7 +128,7 @@ export function HeroSchematic() {
         <text x="564" y="540" textAnchor="end" className="fig-label">SCHEMATIC · NOT TO SCALE</text>
       </svg>
       <button className="motion-toggle" type="button" onClick={() => setPaused(value => !value)}
-        aria-label={paused ? 'Play animation' : 'Pause animation'}>
+        aria-label={paused ? 'Play animations' : 'Pause animations'} aria-pressed={paused}>
         <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">{paused ? <path d="M5 3l8 5-8 5z" /> : <path d="M4 3h3v10H4zM9 3h3v10H9z" />}</svg>
         <span>{paused ? 'Play' : 'Pause'}</span>
       </button>

@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { team } from './team'
 import { MAX_MAILTO_LENGTH, buildBrief, buildMailto, engagements, faq, industries, interests, mailtoForBrief, proofs, services, starters, trackRecord } from './content'
 
 test('services have unique numbers, items and evidence', () => {
@@ -49,4 +50,9 @@ test('long briefs keep the contact lines and stay under the mailto limit', () =>
   expect(result.href.length).toBeLessThanOrEqual(MAX_MAILTO_LENGTH)
   expect(decodeURIComponent(result.href)).toContain('Company: ACME')
   expect(decodeURIComponent(result.href)).toContain('paste it here')
+})
+
+test('the FAQ names the current first point of contact', () => {
+  const contact = team.find(member => member.contact)
+  expect(faq.some(item => contact && item.answer.includes(contact.name))).toBe(true)
 })

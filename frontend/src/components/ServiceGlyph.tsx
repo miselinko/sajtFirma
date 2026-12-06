@@ -1,5 +1,5 @@
 // Small animated technical drawings, one per practice area. Decorative only.
-// Animation runs only while the parent section is in view (see .is-visible in CSS).
+// Loops run only while the service is on screen (.in-view) and stop with the global motion toggle.
 
 export type GlyphKind = 'lane' | 'chip' | 'vmodel' | 'vision' | 'stack'
 

@@ -7,6 +7,7 @@ export const navigation = [
   ['Services', '#services'],
   ['Ways to start', '#start'],
   ['Track record', '#track-record'],
+  ['How we work', '#approach'],
   ['Team', '#team'],
   ['FAQ', '#faq'],
 ] as const
@@ -25,16 +26,14 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Highlight the section currently in the middle of the viewport.
+  // Highlight the section in the middle of the viewport. All sections are watched, so moving into
+  // one that is not in the menu (hero, contact) clears the highlight.
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) setActive('#' + entry.target.id)
     }, { rootMargin: '-45% 0px -50% 0px' })
-    for (const [, href] of navigation) {
-      const section = document.querySelector(href)
-      if (section) observer.observe(section)
-    }
+    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section))
     return () => observer.disconnect()
   }, [])
 

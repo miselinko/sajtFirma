@@ -202,15 +202,14 @@ h3 { font-size: 22px; font-stretch: 90%; font-weight: 650; letter-spacing: -.01e
 .app-chart { fill: none; stroke: var(--signal-ink); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: chart 5s var(--ease) infinite; }
 
 .motion-toggle {
-  position: absolute; right: 0; bottom: -4px;
-  display: inline-flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: 6px; margin: 10px 0 0 auto;
   padding: 6px 8px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
   color: var(--muted); background: var(--paper); border: 1px solid var(--line);
-  opacity: 0; transition: opacity .2s;
+  transition: color .2s, border-color .2s;
 }
 .motion-toggle svg { width: 10px; height: 10px; }
-.schematic:hover .motion-toggle, .motion-toggle:focus-visible, .schematic[data-paused='true'] .motion-toggle { opacity: 1; }
-.schematic[data-paused='true'] * { animation-play-state: paused !important; }
+.motion-toggle:hover { color: var(--ink); border-color: var(--ink); }
+html[data-motion='paused'] .schematic-svg *, html[data-motion='paused'] .glyph *, html[data-motion='paused'] .v-packet { animation-play-state: paused !important; }
 
 /* ---------- Sections ---------- */
 .section { padding: var(--section) 0; position: relative; }
@@ -258,7 +257,7 @@ h3 { font-size: 22px; font-stretch: 90%; font-weight: 650; letter-spacing: -.01e
 .glyph .g-target { animation: track-small 5s ease-in-out infinite alternate; }
 .glyph .g-bbox { fill: none; stroke: var(--signal); stroke-width: 1.5; }
 .glyph .g-bar { fill: var(--ink); transform-box: fill-box; transform-origin: bottom; animation: bar 2.4s ease-in-out infinite alternate; }
-.js-reveal .service:not(.is-visible) .glyph * { animation-play-state: paused; }
+.js-reveal .service:not(.in-view) .glyph * { animation-play-state: paused; }
 
 /* ---------- Starters (dark) ---------- */
 .section-dark::before {
@@ -434,7 +433,7 @@ h3 { font-size: 22px; font-stretch: 90%; font-weight: 650; letter-spacing: -.01e
   .proofs li:nth-child(n + 4) { border-top: 1px solid var(--line); }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .menu-toggle { display: inline-flex; }
   .nav {
     position: fixed; inset: 76px 0 auto 0; z-index: 49;
@@ -448,9 +447,11 @@ h3 { font-size: 22px; font-stretch: 90%; font-weight: 650; letter-spacing: -.01e
   .nav a:not(.button)::after { display: none; }
   .nav .button { margin: 24px 0 0; justify-content: center; min-height: 52px; }
 
+}
+
+@media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .schematic { max-width: 560px; }
-  .motion-toggle { position: static; opacity: 1; margin: 12px 0 0 auto; display: flex; }
   .section-head { grid-template-columns: 1fr; }
   .industries, .engagements { grid-template-columns: 1fr; }
   .steps { grid-template-columns: repeat(2, 1fr); }
@@ -494,9 +495,8 @@ h3 { font-size: 22px; font-stretch: 90%; font-weight: 650; letter-spacing: -.01e
 }
 
 /* ---------- Reduced motion ----------
-   Large movement (entrances, scroll reveals, smooth scrolling) is switched off.
-   The small loops inside the technical drawings stay: they move within the figure,
-   never across the page, and the hero drawing has a pause button. */
+   Entrances, scroll reveals and smooth scrolling are switched off, and the decorative
+   loops start paused (the hero button can play them). */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-line > span, .hero-intro, .hero-actions, .eyebrow, .proofs li, .schematic, .faq details[open] p { animation: none; }
@@ -505,4 +505,13 @@ h3 { font-size: 22px; font-stretch: 90%; font-weight: 650; letter-spacing: -.01e
   .js-reveal .vmodel-wrap .v-node { opacity: 1; transition: none; }
   .status-dot::after { animation: none; }
   .mark-pulse { animation: none; stroke-dashoffset: 0; }
+  /* Decorative loops wait for the visitor to press Play. */
+  html:not([data-motion='running']) .schematic-svg *, html:not([data-motion='running']) .glyph *, html:not([data-motion='running']) .v-packet { animation-play-state: paused !important; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .js-reveal [data-reveal], .js-reveal .vmodel-wrap .v-node { opacity: 1 !important; transform: none !important; }
+  .js-reveal .vmodel-wrap .v-arm { stroke-dashoffset: 0 !important; }
+  .site-header, .motion-toggle, .skip-link { display: none; }
 }
