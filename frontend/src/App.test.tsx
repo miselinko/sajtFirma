@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { App } from './App'
 import { brand } from './brand'
-import { navigation } from './components/Header'
+import { navigation, themeColors } from './components/Header'
 import { heroIntro } from './components/Hero'
 import { team } from './team'
 
@@ -54,4 +54,10 @@ test('dark theme redefines the surface tokens and text never relies on the page 
   // --paper flips in dark mode, so as a text colour it is only safe on an --ink background (which flips with it).
   const rules = css.match(/[^{}]*\{[^{}]*\}/g) ?? []
   for (const rule of rules) if (/[^-]color:\s*var\(--paper\)/.test(rule)) expect(rule).toContain('background: var(--ink)')
+})
+
+test('the pre-paint theme script uses the same browser colours as the toggle', () => {
+  const indexHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  expect(indexHtml).toContain('name="theme-color" content="' + themeColors.light + '"')
+  expect(indexHtml).toContain("setAttribute('content', '" + themeColors.dark + "')")
 })

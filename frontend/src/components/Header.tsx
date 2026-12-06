@@ -12,6 +12,12 @@ export const navigation = [
   ['FAQ', '#faq'],
 ] as const
 
+/** Must match the breakpoint in index.css where the menu button replaces the inline navigation. */
+const MOBILE_MENU_QUERY = '(max-width: 1080px)'
+
+/** Browser UI colour per theme; index.html uses the same values before first paint. */
+export const themeColors = { light: '#f1efe9', dark: '#111311' } as const
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -26,7 +32,7 @@ export function Header() {
     setDark(next)
     if (next) document.documentElement.dataset.theme = 'dark'
     else delete document.documentElement.dataset.theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#111311' : '#f1efe9')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? themeColors.dark : themeColors.light)
     try { localStorage.setItem('theme', next ? 'dark' : 'light') } catch { /* private mode: the choice lasts for this visit */ }
   }
 
@@ -50,18 +56,26 @@ export function Header() {
 
   useEffect(() => {
     if (!menuOpen) return
-    // The open menu covers the screen; keep the page behind it from scrolling.
+    // The open menu covers the screen: the page behind it can neither scroll nor take keyboard focus.
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    const covered = [...document.querySelectorAll<HTMLElement>('main, .site-footer, .skip-link')]
+    for (const element of covered) element.inert = true
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       setMenuOpen(false)
       toggleRef.current?.focus()
     }
+    // Widening the window to the desktop layout hides the menu button, so close the menu with it.
+    const mobile = window.matchMedia(MOBILE_MENU_QUERY)
+    const onBreakpoint = () => { if (!mobile.matches) setMenuOpen(false) }
     document.addEventListener('keydown', onKey)
+    mobile.addEventListener('change', onBreakpoint)
     return () => {
       document.removeEventListener('keydown', onKey)
+      mobile.removeEventListener('change', onBreakpoint)
       document.body.style.overflow = previousOverflow
+      for (const element of covered) element.inert = false
     }
   }, [menuOpen])
 
