@@ -46,3 +46,11 @@ test('scroll reveal only hides content once JavaScript has opted in, and never i
   for (const rule of hidingRules) for (const selector of rule.slice(0, rule.indexOf('{')).split(',')) expect(selector).toContain('.js-reveal')
   expect(css).toMatch(/@media print[^{]*\{[^@]*\[data-reveal\][^}]*opacity:\s*1/)
 })
+
+test('dark theme redefines the surface tokens and text never relies on the page colour', () => {
+  const css = readFileSync(new URL('./index.css', import.meta.url), 'utf8')
+  expect(css).toMatch(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{[^}]*--paper:[^}]*--ink:/)
+  // --paper flips in dark mode, so as a text colour it is only safe on an --ink background (which flips with it).
+  const rules = css.match(/[^{}]*\{[^{}]*\}/g) ?? []
+  for (const rule of rules) if (/[^-]color:\s*var\(--paper\)/.test(rule)) expect(rule).toContain('background: var(--ink)')
+})

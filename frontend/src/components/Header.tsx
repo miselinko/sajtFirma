@@ -39,13 +39,19 @@ export function Header() {
 
   useEffect(() => {
     if (!menuOpen) return
+    // The open menu covers the screen; keep the page behind it from scrolling.
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       setMenuOpen(false)
       toggleRef.current?.focus()
     }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previousOverflow
+    }
   }, [menuOpen])
 
   return (
@@ -61,6 +67,7 @@ export function Header() {
             <a key={href} href={href} onClick={close} aria-current={active === href ? 'true' : undefined}>{label}</a>
           ))}
           <a className="button button-small" href="#contact" onClick={close}>Contact us <Arrow diagonal /></a>
+          <p className="nav-meta"><a href={'mailto:' + brand.email}>{brand.email}</a><span>{brand.location} · CET / CEST</span></p>
         </nav>
       </div>
     </header>
