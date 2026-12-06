@@ -8,12 +8,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="%BRAND_NAME% — Built for production. Not just the demo." />
     <meta property="og:description" content="An independent group of engineers from %BRAND_LOCATION% with production experience in automotive, embedded, computer vision and web software." />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f1efe9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#f1efe9" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>%BRAND_NAME% — %BRAND_TAGLINE%</title>
-    <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal')</script>
+    <script>
+      if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal')
+      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

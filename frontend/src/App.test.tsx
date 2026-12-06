@@ -49,7 +49,8 @@ test('scroll reveal only hides content once JavaScript has opted in, and never i
 
 test('dark theme redefines the surface tokens and text never relies on the page colour', () => {
   const css = readFileSync(new URL('./index.css', import.meta.url), 'utf8')
-  expect(css).toMatch(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{[^}]*--paper:[^}]*--ink:/)
+  expect(css).toMatch(/:root\[data-theme='dark'\]\s*\{[^}]*--paper:[^}]*--ink:/)
+  expect(html).toContain('aria-label="Switch to dark theme"')
   // --paper flips in dark mode, so as a text colour it is only safe on an --ink background (which flips with it).
   const rules = css.match(/[^{}]*\{[^{}]*\}/g) ?? []
   for (const rule of rules) if (/[^-]color:\s*var\(--paper\)/.test(rule)) expect(rule).toContain('background: var(--ink)')

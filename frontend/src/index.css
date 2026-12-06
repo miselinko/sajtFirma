@@ -28,7 +28,7 @@
   --section: clamp(88px, 11vw, 152px);
   --ease: cubic-bezier(.2, .7, .1, 1);
 
-  color-scheme: light dark;
+  color-scheme: only light;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
@@ -40,9 +40,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Dark theme: follows the visitor's system setting. Same identity, inverted surfaces. */
-@media (prefers-color-scheme: dark) {
-  :root {
+/* Dark theme: chosen with the header button (html[data-theme='dark']); light is the default.
+   'only light' also stops browsers from auto-darkening the page on their own. */
+:root[data-theme='dark'] {
+    color-scheme: only dark;
     --paper: #111311;
     --paper-2: #191c19;
     --ink: #ecebe4;
@@ -54,9 +55,8 @@
     --dark: #080908;
     --dark-2: #121412;
     --dark-line: #272a27;
-  }
-  .section-dark, .site-footer { border-top: 1px solid var(--dark-line); border-bottom: 1px solid var(--dark-line); }
 }
+[data-theme='dark'] .section-dark, [data-theme='dark'] .site-footer { border-top: 1px solid var(--dark-line); border-bottom: 1px solid var(--dark-line); }
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -150,7 +150,14 @@ h3 { font-size: 22px; font-stretch: 90%; font-weight: 650; letter-spacing: -.01e
 .site-header.is-scrolled, .site-header.menu-is-open { box-shadow: 0 1px 0 var(--line); }
 .site-header.is-scrolled::before, .site-header.menu-is-open::before { opacity: 1; }
 .nav-meta { display: none; }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.header-inner { display: flex; align-items: center; height: 76px; }
+.header-logo { margin-right: auto; }
+.theme-toggle {
+  display: grid; place-items: center; width: 40px; height: 40px; margin-left: 16px;
+  border: 1px solid var(--line-strong); color: var(--ink); transition: border-color .2s, color .2s;
+}
+.theme-toggle:hover { border-color: var(--ink); }
+.theme-toggle svg { width: 18px; height: 18px; }
 .nav { display: flex; align-items: center; gap: 30px; }
 .nav a:not(.button) { position: relative; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 .nav a:not(.button)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
@@ -464,7 +471,8 @@ html[data-motion='paused'] .app-chart { animation: none; stroke-dashoffset: 0; o
 }
 
 @media (max-width: 1080px) {
-  .menu-toggle { display: inline-flex; }
+  .menu-toggle { display: inline-flex; order: 2; margin-left: 12px; }
+  .theme-toggle { order: 1; }
   .site-header.menu-is-open::before { background: var(--paper); }
   .nav {
     position: fixed; inset: 76px 0 0 0; z-index: 49;
