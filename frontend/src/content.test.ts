@@ -56,3 +56,17 @@ test('the FAQ names the current first point of contact', () => {
   const contact = team.find(member => member.contact)
   expect(faq.some(item => contact && item.answer.includes(contact.name))).toBe(true)
 })
+
+test('very long names still produce a mailto link under the limit', () => {
+  const emoji = '🚗'.repeat(60)
+  const brief = buildBrief(emoji, emoji, 'Other / not sure', 'x'.repeat(1500))
+  const result = mailtoForBrief('contact@example.com', 'Project inquiry: ' + emoji, brief)
+  expect(result.truncated).toBe(true)
+  expect(result.href.length).toBeLessThanOrEqual(MAX_MAILTO_LENGTH)
+  expect(decodeURIComponent(result.href)).toContain('paste it here')
+})
+
+test('the email body does not claim the clipboard copy succeeded', () => {
+  const result = mailtoForBrief('contact@example.com', 'Inquiry', buildBrief('Ana', 'ACME', 'Other / not sure', 'y'.repeat(2000)))
+  expect(decodeURIComponent(result.href)).not.toMatch(/was copied/i)
+})

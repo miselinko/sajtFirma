@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 
 // Signal path from sensor to screen: the range of systems the team has built.
-// Pure SVG + CSS animation. The button pauses every decorative loop on the page (html[data-motion]);
-// with prefers-reduced-motion the loops start paused and the visitor can choose to play them.
+// Pure SVG + CSS animation. The loops stay inside the drawing, stop while off screen, and the button
+// pauses every decorative loop on the page (html[data-motion]).
 
 const traces = [
   { id: 'cam-ecu', d: 'M204 108H262V176', dur: 2.6, delay: 0 },
@@ -28,14 +28,14 @@ const busHigh = squareWave(8, 7, 392, 418, 40)
 const busLow = squareWave(8, 7, 446, 424, 40)
 
 export function HeroSchematic() {
-  const [paused, setPaused] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true)
+  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     document.documentElement.dataset.motion = paused ? 'paused' : 'running'
   }, [paused])
 
   return (
-    <figure className="schematic" data-paused={paused}>
+    <figure className="schematic" data-paused={paused} data-inview>
       <svg viewBox="0 0 600 560" role="img" aria-labelledby="schematic-title schematic-desc" className="schematic-svg">
         <title id="schematic-title">From sensor to screen</title>
         <desc id="schematic-desc">

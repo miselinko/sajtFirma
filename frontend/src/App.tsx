@@ -12,9 +12,10 @@ import { Team } from './components/Team'
 import { TrackRecord } from './components/TrackRecord'
 
 /**
- * Fades sections in as they enter the viewport (.is-visible, once) and marks what is on screen now
- * (.in-view) so off-screen drawings stop animating. index.html adds .js-reveal before first paint;
- * without JS or IntersectionObserver everything stays visible.
+ * Fades [data-reveal] sections in as they enter the viewport (.is-visible, once) and marks what is on
+ * screen now (.in-view, also for [data-inview]) so off-screen drawings stop animating.
+ * index.html adds .js-reveal before first paint only when IntersectionObserver exists, so browsers
+ * without it still show all content.
  */
 function useReveal() {
   useEffect(() => {
@@ -26,7 +27,7 @@ function useReveal() {
         if (entry.isIntersecting) entry.target.classList.add('is-visible')
       }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
-    document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element))
+    document.querySelectorAll('[data-reveal], [data-inview]').forEach(element => observer.observe(element))
     return () => observer.disconnect()
   }, [])
 }

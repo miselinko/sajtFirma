@@ -210,6 +210,8 @@ h3 { font-size: 22px; font-stretch: 90%; font-weight: 650; letter-spacing: -.01e
 .motion-toggle svg { width: 10px; height: 10px; }
 .motion-toggle:hover { color: var(--ink); border-color: var(--ink); }
 html[data-motion='paused'] .schematic-svg *, html[data-motion='paused'] .glyph *, html[data-motion='paused'] .v-packet { animation-play-state: paused !important; }
+html[data-motion='paused'] .app-chart { animation: none; stroke-dashoffset: 0; opacity: 1; }
+.js-reveal .schematic:not(.in-view) .schematic-svg * { animation-play-state: paused; }
 
 /* ---------- Sections ---------- */
 .section { padding: var(--section) 0; position: relative; }
@@ -303,7 +305,8 @@ html[data-motion='paused'] .schematic-svg *, html[data-motion='paused'] .glyph *
 .js-reveal .vmodel-wrap .v-packet { animation-play-state: paused; opacity: 0; }
 .js-reveal .vmodel-wrap.is-visible .v-arm { stroke-dashoffset: 0; }
 .js-reveal .vmodel-wrap.is-visible .v-node { opacity: 1; }
-.js-reveal .vmodel-wrap.is-visible .v-packet { animation-play-state: running; opacity: 1; }
+.js-reveal .vmodel-wrap.is-visible .v-packet { opacity: 1; }
+.js-reveal .vmodel-wrap.in-view .v-packet { animation-play-state: running; }
 
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--ink); }
 .steps li { padding: 28px 28px 32px 0; }
@@ -495,8 +498,9 @@ html[data-motion='paused'] .schematic-svg *, html[data-motion='paused'] .glyph *
 }
 
 /* ---------- Reduced motion ----------
-   Entrances, scroll reveals and smooth scrolling are switched off, and the decorative
-   loops start paused (the hero button can play them). */
+   Entrances, scroll reveals and smooth scrolling are switched off. The small loops inside
+   the drawings keep running: they never move across the page, stop while off screen,
+   and the button under the hero drawing pauses all of them. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-line > span, .hero-intro, .hero-actions, .eyebrow, .proofs li, .schematic, .faq details[open] p { animation: none; }
@@ -505,8 +509,6 @@ html[data-motion='paused'] .schematic-svg *, html[data-motion='paused'] .glyph *
   .js-reveal .vmodel-wrap .v-node { opacity: 1; transition: none; }
   .status-dot::after { animation: none; }
   .mark-pulse { animation: none; stroke-dashoffset: 0; }
-  /* Decorative loops wait for the visitor to press Play. */
-  html:not([data-motion='running']) .schematic-svg *, html:not([data-motion='running']) .glyph *, html:not([data-motion='running']) .v-packet { animation-play-state: paused !important; }
 }
 
 /* ---------- Print ---------- */

@@ -210,12 +210,18 @@ export function buildMailto(email: string, subject: string, body: string) {
 
 // Some email apps cut or ignore mailto links longer than ~2000 characters.
 export const MAX_MAILTO_LENGTH = 1800
-const PASTE_HINT = '(The full description was copied to the clipboard on the website. Please paste it here.)'
+const PASTE_HINT = '(The description is too long for an email link. Please paste it here: it is shown on the website, ready to copy.)'
 
-/** Full brief in the email when it fits; otherwise the contact lines plus a request to paste the copied text. */
+/**
+ * Full brief in the email when it fits; otherwise the contact lines plus a request to paste the text,
+ * and if even that is too long (very long names), a fixed short subject and body.
+ * The caller keeps the full brief on the page for copying.
+ */
 export function mailtoForBrief(email: string, subject: string, brief: string) {
   const full = buildMailto(email, subject, brief)
   if (full.length <= MAX_MAILTO_LENGTH) return { href: full, truncated: false }
   const header = brief.slice(0, brief.indexOf('Project details:') + 'Project details:'.length)
-  return { href: buildMailto(email, subject, header + '\n' + PASTE_HINT), truncated: true }
+  const shortened = buildMailto(email, subject, header + '\n' + PASTE_HINT)
+  if (shortened.length <= MAX_MAILTO_LENGTH) return { href: shortened, truncated: true }
+  return { href: buildMailto(email, 'Project inquiry', 'Project inquiry\n\n' + PASTE_HINT), truncated: true }
 }
