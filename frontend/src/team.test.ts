@@ -14,3 +14,7 @@ test('there is a first point of contact', () => {
 test('summaries are either missing or real text', () => {
   for (const member of team) if (member.summary !== undefined) expect(member.summary.trim().length).toBeGreaterThan(20)
 })
+
+test('names are plain names, without titles or degrees', () => {
+  for (const member of team) expect(member.name).not.toMatch(/,|PhD|Dr\.|MSc|BSc/)
+})
