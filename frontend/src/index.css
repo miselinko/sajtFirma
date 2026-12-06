@@ -493,8 +493,12 @@ html[data-motion='paused'] .app-chart { animation: none; stroke-dashoffset: 0; o
   .industries ul { gap: 8px 20px; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; }
-  .vmodel-wrap { margin: 0 calc(-1 * var(--gutter)) 40px; overflow-x: auto; padding: 0 var(--gutter); }
-  .vmodel { min-width: 620px; }
+  /* On phones the V-model is a small illustration; the numbered steps below carry the text. */
+  .vmodel-wrap { margin-bottom: 32px; }
+  .v-label, .v-note { display: none; }
+  .v-arm { stroke-width: 5; }
+  .v-node rect { stroke-width: 5; transform: scale(1.6); transform-box: fill-box; transform-origin: center; }
+  .v-packet { stroke-width: 10; }
 }
 
 /* ---------- Reduced motion ----------
