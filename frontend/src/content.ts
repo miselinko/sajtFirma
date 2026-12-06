@@ -3,6 +3,7 @@
 export const services = [
   {
     number: '01',
+    glyph: 'lane',
     label: 'Automotive',
     title: 'Automotive & ADAS software',
     description: 'Function and platform software for vehicle ECUs, developed in Automotive SPICE environments with full requirements traceability.',
@@ -17,8 +18,9 @@ export const services = [
   },
   {
     number: '02',
+    glyph: 'chip',
     label: 'Embedded',
-    title: 'Embedded systems & firmware',
+    title: 'Embedded systems & real-time C++',
     description: 'Software close to the hardware, and the hardware itself when the project needs it.',
     items: [
       'C / C++ firmware for STM32, TI ARM and DSP, MSP430 and PIC',
@@ -31,8 +33,9 @@ export const services = [
   },
   {
     number: '03',
+    glyph: 'vmodel',
     label: 'Assurance',
-    title: 'Verification, validation & test automation',
+    title: 'Test automation, verification & validation',
     description: 'Requirements you can trace, tests you can trust and releases you can repeat.',
     items: [
       'Requirements engineering and traceability (DOORS, codebeamer)',
@@ -45,8 +48,9 @@ export const services = [
   },
   {
     number: '04',
+    glyph: 'vision',
     label: 'Intelligence',
-    title: 'AI, machine learning & computer vision',
+    title: 'Applied AI & computer vision',
     description: 'Machine learning that runs in production, not only in a notebook.',
     items: [
       'Object detection and tracking with YOLO and OpenCV',
@@ -59,6 +63,7 @@ export const services = [
   },
   {
     number: '05',
+    glyph: 'stack',
     label: 'Products',
     title: 'Web, mobile & backend development',
     description: 'Complete digital products on a maintainable foundation, from the API to the app store.',
@@ -115,27 +120,81 @@ export const trackRecord = [
   },
 ] as const
 
+// Small first steps, so both sides get evidence before a larger commitment.
+export const starters = [
+  {
+    title: 'Automation & reliability sprint',
+    what: 'Regression automation, flaky tests, build and release pipelines, Python and C++ tooling.',
+    forWhom: 'Teams whose testing or releases have become the bottleneck.',
+  },
+  {
+    title: 'Full-stack delivery pod',
+    what: 'A small team that owns a backend, web or mobile module, an API or an integration end to end.',
+    forWhom: 'Agencies and product teams with more work than capacity.',
+  },
+  {
+    title: 'Vision & ML integration pilot',
+    what: 'A bounded pilot on your own data and business problem: detection, tracking or model integration.',
+    forWhom: 'Industrial integrators and product companies working with video.',
+  },
+  {
+    title: 'Code & architecture review',
+    what: 'A paid review of an existing codebase with findings, risks and a realistic plan for the next phase.',
+    forWhom: 'Anyone about to scale, rescue or hand over a system.',
+  },
+] as const
+
 export const engagements = [
-  { title: 'Dedicated team', description: 'A stable team working alongside yours, with a shared roadmap and regular delivery.' },
-  { title: 'Project or work package', description: 'A complete project or a bounded part of one, with clear acceptance criteria and ownership through verification.' },
-  { title: 'Team extension', description: 'Individual engineers joining your existing team where you need particular skills or extra capacity.' },
-  { title: 'Engineering consulting', description: 'Code and specification reviews, root-cause analysis and architecture support for a specific problem.' },
+  { title: 'Work package', description: 'A complete project or a bounded part of one, with acceptance criteria agreed up front and ownership through verification.' },
+  { title: 'Team extension', description: 'Individual engineers joining your team where you need particular skills or more capacity.' },
+  { title: 'Dedicated team', description: 'A stable team working alongside yours on a shared roadmap with regular delivery.' },
+  { title: 'Subcontracting', description: 'For agencies and engineering firms: we deliver a defined part of your client project under your process.' },
 ] as const
 
+// The V-model the team worked in on automotive programs, used for every engagement.
 export const steps = [
-  { title: 'Understand', description: 'Align on the problem, constraints, interfaces and what success looks like.' },
-  { title: 'Define', description: 'Agree on scope, responsibilities, deliverables and the evidence needed for acceptance.' },
-  { title: 'Deliver', description: 'Work in small, reviewable increments with transparent technical decisions.' },
-  { title: 'Verify', description: 'Test against the agreed criteria and leave the next engineer a clear handover.' },
+  { title: 'Understand', stage: 'Requirements', description: 'Align on the problem, constraints, interfaces and what success looks like.' },
+  { title: 'Define', stage: 'Architecture', description: 'Agree on scope, responsibilities, deliverables and the evidence needed for acceptance.' },
+  { title: 'Deliver', stage: 'Implementation', description: 'Work in small, reviewable increments with transparent technical decisions.' },
+  { title: 'Verify', stage: 'Integration & validation', description: 'Test against the agreed criteria and leave the next engineer a clear handover.' },
 ] as const
 
-export const practicalities = [
-  { label: 'Location', value: 'Belgrade, Serbia. CET / CEST, full overlap with European working hours.' },
-  { label: 'Language', value: 'English for all communication and documentation.' },
-  { label: 'Confidentiality', value: 'Happy to sign an NDA before any technical details are shared.' },
+export const proofs = [
+  { title: 'Series production', detail: 'ADAS functions shipping in production vehicles' },
+  { title: 'Millions of vehicles', detail: 'Real-time C++ running across a vehicle fleet' },
+  { title: '20+ years', detail: 'Embedded hardware, firmware and measurement systems' },
+  { title: 'Production CV', detail: 'Detection and tracking pipeline running in production' },
+  { title: 'PhD · IEEE', detail: 'Doctorate in signals and systems, IEEE Transactions paper' },
 ] as const
 
-export const interests = [...services.map(service => service.title), 'Dedicated team', 'Other / not sure'] as const
+export const faq = [
+  {
+    question: 'Are you a registered company?',
+    answer: 'Not yet. We are an independent group of engineers who have worked together for years on large automotive programs. We set up the appropriate legal entity and contract before any commercial engagement starts.',
+  },
+  {
+    question: 'How do we start?',
+    answer: 'Usually with a small, clearly scoped first step: a review, a pilot or a single work package. It gives both sides real evidence before a larger commitment.',
+  },
+  {
+    question: 'Do you work with agencies and engineering firms?',
+    answer: 'Yes. We can deliver a defined part of your client project as a subcontractor, following your process and quality requirements.',
+  },
+  {
+    question: 'Where are you based and how do you work?',
+    answer: 'Belgrade, Serbia, on CET / CEST with full overlap with European working hours. We work remotely and use English for all communication and documentation.',
+  },
+  {
+    question: 'Who will we talk to?',
+    answer: 'Nevena Zdravković handles the first contact and organisation. An engineer with the relevant background joins every technical conversation.',
+  },
+  {
+    question: 'Can you sign an NDA and share engineer profiles?',
+    answer: 'Yes. We are happy to sign an NDA before technical details are shared, and detailed profiles of the engineers relevant to your project are available on request.',
+  },
+] as const
+
+export const interests = [...services.map(service => service.title), ...starters.map(starter => starter.title), 'Team extension or dedicated team', 'Other / not sure'] as const
 
 export function buildBrief(name: string, company: string, interest: string, details: string) {
   return ['Project inquiry', '', 'Name: ' + name.trim(), 'Company: ' + company.trim(), 'Area: ' + interest, '', 'Project details:', details.trim()].join('\n')

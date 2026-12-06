@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite'
 import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import { brand } from './src/brand'
 
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -15,4 +14,4 @@ export function brandHtml(): Plugin {
   }
 }
 
-export default defineConfig({ plugins: [react(), tailwindcss(), brandHtml()] })
+export default defineConfig({ plugins: [react(), brandHtml()] })

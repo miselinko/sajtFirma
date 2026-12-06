@@ -1,39 +1,39 @@
 import { brand } from '../brand'
-import { team } from '../team'
-import { EngineeringDrawing } from './EngineeringDrawing'
+import { proofs } from '../content'
+import { engineerCount } from '../team'
+import { HeroSchematic } from './HeroSchematic'
 import { Arrow } from './icons'
 
-// Derived from team.ts so the headline count can never drift from the Team section.
-const numberWords = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
-const word = (count: number) => numberWords[count] ?? String(count)
-const engineers = team.filter(member => !member.contact).length
-const leads = team.length - engineers
-const leadText = leads === 0 ? '' : leads === 1 ? ' and a client lead' : ' and ' + word(leads).toLowerCase() + ' client leads'
-const city = brand.location.split(',')[0]
-
-export const teamIntro = word(engineers) + ' engineers' + leadText + ' from ' + city + '.'
-
-const proofPoints = ['ADAS in series production', 'AUTOSAR Classic', 'Automotive SPICE', 'Embedded firmware', 'Computer vision']
+export const heroIntro = `An independent group of ${engineerCount} engineers from ${brand.location}.`
 
 export function Hero() {
   return (
-    <section className="hero shell" id="top">
-      <div className="hero-copy">
-        <p className="eyebrow"><span className="dot" /> INDEPENDENT ENGINEERING TEAM <span className="slash">/</span> {brand.location.toUpperCase()}</p>
-        <h1>Automotive discipline.<br /><em>Any domain.</em></h1>
-        <p className="hero-intro">
-          {teamIntro} We have built ADAS functions running in series-production vehicles,
-          AUTOSAR components, embedded firmware and computer-vision systems, and we bring the same rigour to backend, web and mobile products.
-        </p>
-        <div className="hero-actions">
-          <a href="#contact" className="button primary">Discuss your project <Arrow diagonal /></a>
-          <a href="#services" className="text-link">See what we do <Arrow /></a>
+    <section className="hero" id="top">
+      <div className="shell hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="status-dot" aria-hidden="true" /> Open to first projects · {brand.city}, CET</p>
+          <h1 className="hero-title">
+            <span className="hero-line"><span>Built for production.</span></span>
+            <span className="hero-line hero-line-muted"><span>Not just the demo.</span></span>
+          </h1>
+          <p className="hero-intro">
+            {heroIntro} We have shipped ADAS software in series-production vehicles, real-time C++, embedded firmware and
+            production computer vision, and we bring the same care to backend, web and mobile work.
+          </p>
+          <div className="hero-actions">
+            <a href="#contact" className="button">Start a conversation <Arrow diagonal /></a>
+            <a href="#start" className="text-link">See ways to start <Arrow /></a>
+          </div>
         </div>
+        <HeroSchematic />
       </div>
-      <EngineeringDrawing />
-      <ul className="hero-foot" aria-label="Experience highlights">
-        {proofPoints.map(point => <li key={point}>{point}</li>)}
-      </ul>
+      <div className="shell">
+        <ul className="proofs" aria-label="Experience the team brings">
+          {proofs.map((proof, index) => (
+            <li key={proof.title} style={{ animationDelay: 700 + index * 90 + 'ms' }}><strong>{proof.title}</strong><span>{proof.detail}</span></li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

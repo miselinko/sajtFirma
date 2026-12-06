@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { App } from './App'
 import { brand } from './brand'
 import { navigation } from './components/Header'
-import { teamIntro } from './components/Hero'
+import { heroIntro } from './components/Hero'
 import { team } from './team'
 
 const html = renderToString(<App />)
@@ -29,6 +29,15 @@ test('no leftover preview wording', () => {
 })
 
 test('hero team count matches the team list', () => {
-  expect(teamIntro).toBe('Six engineers and a client lead from Belgrade.')
-  expect(html).toContain(teamIntro)
+  expect(heroIntro).toBe('An independent group of six engineers from Belgrade, Serbia.')
+  expect(html).toContain(heroIntro)
+})
+
+test('the hero animation can be paused and decorative drawings are hidden from screen readers', () => {
+  expect(html).toContain('aria-label="Pause animation"')
+  expect(html).toMatch(/<svg[^>]*class="glyph glyph-lane"[^>]*aria-hidden="true"|<svg[^>]*aria-hidden="true"[^>]*class="glyph glyph-lane"/)
+})
+
+test('content is visible without JavaScript', () => {
+  expect(html).not.toContain('js-reveal')
 })

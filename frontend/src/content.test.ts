@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { MAX_MAILTO_LENGTH, buildBrief, buildMailto, engagements, industries, interests, mailtoForBrief, services, trackRecord } from './content'
+import { MAX_MAILTO_LENGTH, buildBrief, buildMailto, engagements, faq, industries, interests, mailtoForBrief, proofs, services, starters, trackRecord } from './content'
 
 test('services have unique numbers, items and evidence', () => {
   expect(new Set(services.map(item => item.number)).size).toBe(services.length)
@@ -9,8 +9,16 @@ test('services have unique numbers, items and evidence', () => {
   }
 })
 
-test('every service can be picked in the contact form', () => {
+test('every service and first step can be picked in the contact form', () => {
   for (const service of services) expect(interests).toContain(service.title)
+  for (const starter of starters) expect(interests).toContain(starter.title)
+  expect(new Set(interests).size).toBe(interests.length)
+})
+
+test('copy stays honest about the legal status', () => {
+  const copy = JSON.stringify({ services, starters, engagements, trackRecord, proofs, answers: faq.map(item => item.answer) })
+  expect(copy).not.toMatch(/our clients|certified|registered company|award-winning|trusted by/i)
+  expect(faq[0].answer).toMatch(/^Not yet\./)
 })
 
 test('content lists are filled', () => {
