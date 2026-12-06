@@ -17,6 +17,16 @@ export type TeamMember = {
 
 export const team: readonly TeamMember[] = [
   {
+    name: 'Nevena Zdravković',
+    initials: 'NZ',
+    role: 'Client relations & partnerships',
+    kind: 'business',
+    summary: 'Your first point of contact. Handles inquiries, introductions and the organisational side of every collaboration.',
+    focus: ['Partnerships', 'People & HR'],
+    linkedin: 'https://www.linkedin.com/in/nevena-zdravkovic/',
+    contact: true,
+  },
+  {
     name: 'Miloš Milićević',
     initials: 'MM',
     role: 'Software engineer · Team lead',
@@ -67,16 +77,6 @@ export const team: readonly TeamMember[] = [
     kind: 'engineer',
     focus: ['Automotive software'],
     linkedin: 'https://www.linkedin.com/in/stevan-milicevic-454b12257/',
-  },
-  {
-    name: 'Nevena Zdravković',
-    initials: 'NZ',
-    role: 'Client relations & partnerships',
-    kind: 'business',
-    summary: 'Your first point of contact. Handles inquiries, introductions and the organisational side of every collaboration.',
-    focus: ['Partnerships', 'People & HR'],
-    linkedin: 'https://www.linkedin.com/in/nevena-zdravkovic/',
-    contact: true,
   },
 ]
 
