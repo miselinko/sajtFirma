@@ -36,7 +36,7 @@ export const team: readonly TeamMember[] = [
     linkedin: 'https://www.linkedin.com/in/milos-milicevic-1266a0255/',
   },
   {
-    name: 'Dejan Misović, PhD',
+    name: 'Dejan Misović',
     initials: 'DM',
     role: 'Senior embedded & systems engineer',
     kind: 'engineer',
